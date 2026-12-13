@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 | 루나문 업로드 도구</title>
+<style>
+body{font-family:system-ui,sans-serif;line-height:1.7;max-width:44rem;margin:0 auto;padding:1.5rem;color:#1c1c1c;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem}h3{font-size:1rem}
+code{background:#f2f2f2;padding:0 .25em}a{color:#0b57d0}hr{margin:3rem 0;border:0;border-top:1px solid #ccc}
+</style>
+</head>
+<body>
+<h1>루나문 업로드 도구 개인정보처리방침</h1>
+<p>운영: 루나문 컴퍼니(Runamoon Company) · 시행일: 2026-12-13</p>
+<p><a href="index.html">앱 안내</a> · <a href="#en">English</a></p>
+<p>루나문 업로드 도구(이하 "도구")는 채널 소유자 본인이 자기 컴퓨터에서 실행하여 자기 YouTube 채널에 영상을 비공개로 올리는 도구입니다. 도구를 사용하기 전에 이 방침을 읽고 동의해 주십시오.</p>
+
+<h2>1. YouTube API 서비스와 약관</h2>
+<p>도구는 YouTube API 서비스를 사용합니다. 도구를 사용하면 <a href="https://www.youtube.com/t/terms">YouTube 서비스 약관</a>(https://www.youtube.com/t/terms)에 동의하는 것입니다. <a href="https://www.google.com/policies/privacy">Google 개인정보처리방침</a>(https://www.google.com/policies/privacy)도 함께 적용됩니다.</p>
+
+<h2>2. 요청하는 권한</h2>
+<p><code>https://www.googleapis.com/auth/youtube.force-ssl</code> 하나만 요청합니다. Google 동의 화면에는 YouTube 계정의 콘텐츠를 보고, 수정하고, 삭제할 수 있는 넓은 권한으로 표시될 수 있습니다. 도구는 아래 3항의 작업에만 이 권한을 사용하며, 삭제 요청을 보내는 기능은 없습니다.</p>
+
+<h2>3. 접근하고 사용하는 정보</h2>
+<ul>
+<li>로그인한 채널의 ID와 이름: 올바른 채널인지 확인합니다.</li>
+<li>사용자가 지정한 영상 파일, 제목, 설명, 태그, 카테고리, 언어, 아동용 여부, 합성·변형 콘텐츠 표시, 유료 광고 포함 여부, 자막, 섬네일, 재생목록 ID: YouTube에 전송하여 업로드와 설정을 처리합니다.</li>
+<li>업로드한 영상의 ID, 공개 범위, 처리 상태: 업로드 결과를 확인하고 남은 단계를 이어서 처리합니다.</li>
+<li>OAuth 인증 토큰: Google API 호출에 사용합니다. 로그인은 Google의 브라우저 화면에서 하며, 도구는 비밀번호를 받지 않습니다.</li>
+</ul>
+
+<h2>4. 저장 위치</h2>
+<p>도구를 위한 별도의 서버는 없습니다. 도구는 사용자의 컴퓨터에서 Google과 직접 통신하며, 아래 정보는 그 컴퓨터에 저장됩니다.</p>
+<ul>
+<li>갱신 토큰(refresh token): macOS 키체인(서비스 이름 <code>runamoon_youtube</code>)</li>
+<li>채널 ID, 채널 이름, 저장 시각: <code>~/.config/runamoon_youtube/channel.json</code></li>
+<li>업로드 기록(시각, 파일 지문(SHA-256), 파일 경로, 제목, 채널 ID, 영상 ID, 단계, 결과, 메모): 도구 폴더의 <code>upload_log.csv</code> 또는 사용자가 지정한 기록 파일</li>
+</ul>
+<p>Google Cloud에서 받은 클라이언트 설정 파일(<code>client_secret.json</code>)과 사용자가 작성한 올림 정보 파일도 같은 컴퓨터에 둡니다.</p>
+
+<h2>5. 공유, 판매, 광고</h2>
+<p>루나문 컴퍼니는 위 정보를 수집하는 서버를 두지 않으며, 제3자에게 제공하거나 판매하지 않습니다. 광고에 사용하지 않습니다. 정보는 사용자가 요청한 업로드 작업을 위해 Google(YouTube)에 전송됩니다.</p>
+
+<h2>6. 쿠키와 추적</h2>
+<p>도구는 쿠키나 유사한 추적 기술을 사용하지 않습니다. 로그인할 때 여는 Google 페이지의 쿠키는 Google 개인정보처리방침을 따릅니다. 이 안내 페이지에는 외부 스크립트, 외부 글꼴, 추적 도구가 없습니다.</p>
+
+<h2>7. Google 사용자 데이터의 제한적 사용(Limited Use)</h2>
+<p>루나문 업로드 도구가 Google API에서 받은 정보를 사용하고 다른 앱에 전송하는 것은 제한적 사용(Limited Use) 요건을 포함하여 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 준수합니다.</p>
+
+<h2>8. 접근 권한 해제</h2>
+<p><a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a> 에서 루나문 업로드 도구를 선택해 접근 권한을 해제할 수 있습니다. Google 보안 설정 페이지(<a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>)에서도 할 수 있습니다. 권한을 해제해도 컴퓨터에 저장한 파일은 자동으로 지워지지 않으므로, 해제한 날부터 늦어도 30일 이내에 9항의 방법으로 삭제해 주십시오.</p>
+
+<h2>9. 저장 정보 삭제</h2>
+<ol>
+<li>키체인 접근 앱에서 <code>runamoon_youtube</code>를 검색해 항목을 삭제합니다. 또는 터미널에서 <code>security delete-generic-password -s runamoon_youtube -a refresh_token</code> 을 실행합니다.</li>
+<li><code>~/.config/runamoon_youtube/channel.json</code> 파일을 삭제합니다. 도구를 더 쓰지 않으면 <code>~/.config/runamoon_youtube</code> 폴더 전체를 삭제합니다.</li>
+<li>업로드 기록 파일(<code>upload_log.csv</code> 또는 지정한 파일)과 올림 정보 파일을 삭제합니다.</li>
+<li>8항에 따라 접근 권한을 해제합니다.</li>
+</ol>
+<p>YouTube에 올린 영상은 위 절차로 지워지지 않으며 YouTube 스튜디오에서 삭제합니다. 삭제에 관한 도움이나 요청은 아래 메일로 보내 주십시오. 삭제 요청은 가능한 한 빨리, 7일 이내에 처리합니다.</p>
+
+<h2>10. 변경과 문의</h2>
+<p>방침이 바뀌면 이 페이지에 새 시행일과 함께 게시합니다. 질문이나 불만: <a href="mailto:edu@runamooncompany.com">edu@runamooncompany.com</a></p>
+
+<hr>
+<section id="en" lang="en">
+<h1>Runamoon Upload Tool Privacy Policy</h1>
+<p>Operated by Runamoon Company · Effective date: 2026-12-13</p>
+<p>The Runamoon Upload Tool (루나문 업로드 도구, the "Tool") is run by a channel owner on their own computer to upload videos to their own YouTube channel as private. Please read and agree to this policy before using the Tool.</p>
+
+<h2>1. YouTube API Services and terms</h2>
+<p>The Tool uses YouTube API Services. By using the Tool, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> (https://www.youtube.com/t/terms). The <a href="https://www.google.com/policies/privacy">Google Privacy Policy</a> (https://www.google.com/policies/privacy) also applies.</p>
+
+<h2>2. Access requested</h2>
+<p>The Tool requests one scope only: <code>https://www.googleapis.com/auth/youtube.force-ssl</code>. Google's consent screen may describe it broadly, as permission to see, edit and delete content in your YouTube account. The Tool uses it only for the tasks in section 3 and has no function that sends delete requests.</p>
+
+<h2>3. Information accessed and used</h2>
+<ul>
+<li>ID and name of the signed-in channel: to confirm that it is the correct channel.</li>
+<li>The video file, title, description, tags, category, language, made-for-kids setting, altered or synthetic content disclosure, paid promotion disclosure, captions, thumbnail and playlist ID that you specify: sent to YouTube to perform the upload and apply settings.</li>
+<li>ID, privacy status and processing status of the uploaded video: to check the result and resume remaining steps.</li>
+<li>OAuth tokens: to call Google APIs. You sign in on Google's page in your browser; the Tool does not receive your password.</li>
+</ul>
+
+<h2>4. Where information is stored</h2>
+<p>There is no server for the Tool. It communicates directly with Google from your computer, and the following is stored on that computer.</p>
+<ul>
+<li>Refresh token: macOS Keychain (service name <code>runamoon_youtube</code>)</li>
+<li>Channel ID, channel name and time saved: <code>~/.config/runamoon_youtube/channel.json</code></li>
+<li>Upload log (time, file SHA-256 hash, file path, title, channel ID, video ID, step, result, note): <code>upload_log.csv</code> in the Tool's folder, or a log file you specify</li>
+</ul>
+<p>The client configuration file from Google Cloud (<code>client_secret.json</code>) and the upload information files you write are also kept on the same computer.</p>
+
+<h2>5. Sharing, sale and advertising</h2>
+<p>Runamoon Company runs no server that collects this information, and does not share it with or sell it to third parties. It is not used for advertising. Information is sent to Google (YouTube) to carry out the upload you request.</p>
+
+<h2>6. Cookies and tracking</h2>
+<p>The Tool does not use cookies or similar tracking technologies. Cookies on Google's sign-in page are governed by the Google Privacy Policy. These information pages contain no external scripts, external fonts or trackers.</p>
+
+<h2>7. Limited Use of Google user data</h2>
+<p>Runamoon Upload Tool's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>8. Revoking access</h2>
+<p>You can revoke the Tool's access at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a> or on the Google security settings page (<a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>). Revoking access does not automatically remove files stored on your computer, so delete them as described in section 9 within 30 days of revocation at the latest.</p>
+
+<h2>9. Deleting stored information</h2>
+<ol>
+<li>In the Keychain Access app, search for <code>runamoon_youtube</code> and delete the item, or run <code>security delete-generic-password -s runamoon_youtube -a refresh_token</code> in the terminal.</li>
+<li>Delete <code>~/.config/runamoon_youtube/channel.json</code>. If you no longer use the Tool, delete the whole <code>~/.config/runamoon_youtube</code> folder.</li>
+<li>Delete the upload log (<code>upload_log.csv</code> or the file you specified) and your upload information files.</li>
+<li>Revoke access as described in section 8.</li>
+</ol>
+<p>These steps do not remove videos uploaded to YouTube; delete those in YouTube Studio. For help or a deletion request, email us at the address below. Deletion requests are handled as soon as possible and within 7 days.</p>
+
+<h2>10. Changes and contact</h2>
+<p>Changes to this policy are posted on this page with a new effective date. Questions or complaints: <a href="mailto:edu@runamooncompany.com">edu@runamooncompany.com</a></p>
+</section>
+</body>
+</html>
